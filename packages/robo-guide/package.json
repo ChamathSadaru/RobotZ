@@ -33,7 +33,7 @@
     "./styles.css": "./dist/index.css"
   },
   "bin": {
-    "robotz": "./bin/robotz.mjs"
+    "robotz": "bin/robotz.mjs"
   },
   "files": [
     "dist",
