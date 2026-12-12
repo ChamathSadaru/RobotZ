@@ -7,7 +7,17 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const pkgRoot = path.resolve(__dirname, '..');
 
-const MASTER_PROMPT = `====================================================================
+const ASCII_BANNER = `
+       _                           _   _     _____
+   ___| |__   __ _ _ __ ___   __ _| |_| |__ |__  /
+  / __| '_ \\ / _\` | '_ \` _ \\ / _\` | __| '_ \\  / / 
+ | (__| | | | (_| | | | | | | (_| | |_| | | |/ /_ 
+  \\___|_| |_|\\__,_|_| |_| |_|\\__,_|\\__|_| |_/____|
+          robotz — AI-Ready Onboarding Guide
+`;
+
+const MASTER_PROMPT = `${ASCII_BANNER}
+====================================================================
   chamathZ  |  robotz — AI Coding Tool Master Prompt
 ====================================================================
 
