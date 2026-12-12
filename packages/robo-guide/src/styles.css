@@ -1,0 +1,260 @@
+@import "driver.js/dist/driver.css";
+
+/* Hide default Driver.js popover so custom RoboGuide UI renders cleanly */
+.robo-guide-hidden-popover {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.robo-guide-floating-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100001;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  max-width: 400px;
+  pointer-events: auto;
+  box-sizing: border-box;
+  text-align: left;
+  letter-spacing: normal;
+  font-family: 'Noto Sans Sinhala', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.robo-guide-floating-root *,
+.robo-guide-floating-root *::before,
+.robo-guide-floating-root *::after {
+  box-sizing: border-box;
+}
+
+.robo-guide-floating-root.robo-guide-mobile-dock {
+  top: auto;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  max-width: none;
+  width: calc(100vw - 24px);
+}
+
+.robo-guide-mascot-col {
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  filter: drop-shadow(0 12px 20px rgba(15, 23, 42, 0.25));
+}
+
+.robo-guide-avatar-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.robo-guide-bubble {
+  flex: 1;
+  min-width: 240px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(6, 182, 212, 0.35);
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.32);
+  color: #0f172a;
+}
+
+.robo-guide-bubble-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.robo-guide-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.robo-guide-step-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.robo-guide-step-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.robo-guide-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.robo-guide-icon-btn {
+  background: #f1f5f9;
+  border: none;
+  border-radius: 8px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  color: #475569;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.robo-guide-icon-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.robo-guide-typer {
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.robo-guide-typer-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #1e293b;
+  word-break: break-word;
+}
+
+.robo-guide-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 15px;
+  margin-left: 3px;
+  vertical-align: middle;
+  border-radius: 1px;
+  animation: robo-guide-blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes robo-guide-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.robo-guide-skip-typing-btn {
+  margin-top: 4px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.robo-guide-skip-typing-btn:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.robo-guide-bubble-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.robo-guide-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.robo-guide-dot {
+  height: 6px;
+  border-radius: 999px;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.robo-guide-nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.robo-guide-btn-secondary {
+  background: #f1f5f9;
+  color: #334155;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.robo-guide-btn-secondary:hover {
+  background: #e2e8f0;
+}
+
+.robo-guide-btn-primary {
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+  transition: filter 0.15s ease;
+}
+
+.robo-guide-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.robo-guide-action-hint {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.robo-guide-floating-trigger {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99990;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 18px;
+  color: #ffffff;
+  font-family: 'Noto Sans Sinhala', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.robo-guide-trigger-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}

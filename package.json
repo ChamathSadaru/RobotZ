@@ -1,0 +1,15 @@
+{
+  "name": "robo-guide-workspace",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:lib": "npm --workspace=robotz run build",
+    "dev:demo": "npm --workspace=robo-guide-demo run dev",
+    "build:demo": "npm --workspace=robo-guide-demo run build",
+    "test": "npm --workspace=robotz run test",
+    "typecheck": "npm --workspace=robotz run typecheck && npm --workspace=robo-guide-demo run typecheck"
+  }
+}

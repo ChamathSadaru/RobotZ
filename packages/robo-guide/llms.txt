@@ -1,0 +1,46 @@
+# robotz — AI Agent Integration Specification (by chamathZ)
+
+> Package: `robotz`
+> Purpose: Gamified, interactive user-onboarding walkthroughs with an animated SVG Robot Mascot, unbroken Sinhala/Unicode grapheme-safe typewriter (`Intl.Segmenter`), optional voice narration, and Driver.js spotlighting.
+
+## 1. Install
+```bash
+npm install robotz driver.js framer-motion
+```
+Always import the stylesheet once in the client entry:
+```ts
+import 'robotz/styles.css';
+```
+
+## 2. React / Next.js / Vite Usage
+```tsx
+'use client';
+import { RoboTourProvider, useRoboTour, type RoboStep } from 'robotz';
+import 'robotz/styles.css';
+```
+- Wrap the app or dashboard in `<RoboTourProvider steps={steps} storageKey="app_tour_v1" autoStart>`.
+- Use `const { isTourActive, startTour, stopTour } = useRoboTour();` inside children.
+- Empty-State Sandbox Pattern: When a new user has 0 real items, render mock items during the tour (`const items = isTourActive ? MOCK_ITEMS : realItems;`) so the tour can spotlight real interactive UI without mutating database state.
+- Action-Driven Steps: Set `waitForAction: true` on a step to hide the Next button and auto-advance when the user clicks/interacts with `step.target`.
+
+## 3. Universal Non-React Usage (Vue, Svelte, Angular, Astro, HTML)
+```ts
+import { mountRoboGuide } from 'robotz/vanilla';
+import 'robotz/styles.css';
+
+const tour = mountRoboGuide({
+  steps: [
+    { target: '#hero-cta', title: 'Welcome', text: 'Click here to start!', waitForAction: true }
+  ],
+  themeColor: '#06b6d4',
+  storageKey: 'site_tour_v1',
+  autoStart: true,
+});
+```
+Controller methods: `tour.start(index?)`, `tour.stop()`, `tour.next()`, `tour.prev()`, `tour.destroy()`.
+
+## 4. Security Rules (Enforced by `robotz`)
+- Zero telemetry, zero external network calls, zero `dangerouslySetInnerHTML`.
+- `audioUrl` only accepts `https:`, `http:`, `/relative`, or `data:audio/*`.
+- `actionEvent` is restricted to safe DOM events (`click`, `dblclick`, `change`, `input`, `submit`, `focus`, `blur`, `keydown`).
+- `target` selectors are queried safely in `try/catch` and are SSR-guarded.
