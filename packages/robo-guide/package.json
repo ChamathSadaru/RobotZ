@@ -1,6 +1,6 @@
 {
   "name": "robotz",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Gamified, interactive user-onboarding walkthrough library with an animated SVG Robot Mascot, unbroken Sinhala/Unicode grapheme-safe typewriter, optional voice narration, and Driver.js spotlighting.",
   "keywords": [
     "react",
@@ -47,6 +47,7 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
+    "postinstall": "node bin/postinstall.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },
